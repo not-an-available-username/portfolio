@@ -14,6 +14,8 @@ type Props = {
   icon?: ReactNode;
   /** For links: save the file instead of navigating (value = suggested filename). */
   download?: string;
+  /** trailing arrow (default on) */
+  arrow?: boolean;
 };
 
 const Arrow = () => (
@@ -23,7 +25,7 @@ const Arrow = () => (
 );
 
 /** Solid, angular, layered-shadow button. Yellow by default; cyan ("alt") or red for secondary actions. */
-export function CyberButton({ children, variant = 'solid', size = 'md', href, external, onClick, type = 'button', disabled, className = '', icon, download }: Props) {
+export function CyberButton({ children, variant = 'solid', size = 'md', href, external, onClick, type = 'button', disabled, className = '', icon, download, arrow = true }: Props) {
   const { sfx } = useSystem();
   const cls = `cy-btn cy-btn--${variant} cy-btn--${size} ${className}`;
   const inner = (
@@ -33,7 +35,7 @@ export function CyberButton({ children, variant = 'solid', size = 'md', href, ex
         <span className="cy-btn__text" data-text={typeof children === 'string' ? children : undefined}>
           {children}
         </span>
-        <Arrow />
+        {arrow && <Arrow />}
       </span>
     </>
   );

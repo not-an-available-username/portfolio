@@ -36,7 +36,7 @@ export function Resume() {
         <div className="resume__bar">
           <SectionHeader id="resume-title" num="05" accent="yellow" title="Resume" />
           <div className="resume__actions">
-            <CyberButton size="lg" href={PDF} download="Nguyen-Xuan-Phuong-Resume.pdf" icon={<DownloadIcon />}>
+            <CyberButton size="lg" href={PDF} download="Nguyen-Xuan-Phuong-Resume.pdf" icon={<DownloadIcon />} arrow={false}>
               Download PDF
             </CyberButton>
           </div>

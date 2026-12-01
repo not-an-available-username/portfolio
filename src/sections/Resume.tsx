@@ -12,8 +12,8 @@ import { CharacterArt } from '../components/character/CharacterArt';
  *   page-1.webp, page-2.webp       — page renders for browsers without an inline PDF viewer (phones)
  * To update: replace the PDF and re-render the page images, keeping the file names.
  */
-const PDF = '/resume/Nguyen-Xuan-Phuong-Resume.pdf';
-const PAGES = ['/resume/page-1.webp', '/resume/page-2.webp'];
+const PDF = import.meta.env.BASE_URL + 'resume/Nguyen-Xuan-Phuong-Resume.pdf';
+const PAGES = [import.meta.env.BASE_URL + 'resume/page-1.webp', import.meta.env.BASE_URL + 'resume/page-2.webp'];
 
 const DownloadIcon = () => (
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">

@@ -44,14 +44,14 @@ export function useCharacterRig(rig: Rig, pose: string, parts: Parts, enabled: b
     const host = frame.parentElement ?? frame; // light vars are read by the glow behind the frame too
     const { eye, band, blink: blinks } = rig;
     const near = blinks[0];
-    const base = load(`/ivy/${pose}-base.webp`);
-    const scl = load(`/ivy/${pose}-eye-sclera.png`);
-    const iri = load(`/ivy/${pose}-eye-iris.png`);
-    const msk = load(`/ivy/${pose}-eye-mask.png`);
-    const lin = load(`/ivy/${pose}-eye-line.png`);
-    const scl2 = load(`/ivy/${pose}-eye2-sclera.png`);
-    const iri2 = load(`/ivy/${pose}-eye2-iris.png`);
-    const msk2 = load(`/ivy/${pose}-eye2-mask.png`);
+    const base = load(`${import.meta.env.BASE_URL}ivy/${pose}-base.webp`);
+    const scl = load(`${import.meta.env.BASE_URL}ivy/${pose}-eye-sclera.png`);
+    const iri = load(`${import.meta.env.BASE_URL}ivy/${pose}-eye-iris.png`);
+    const msk = load(`${import.meta.env.BASE_URL}ivy/${pose}-eye-mask.png`);
+    const lin = load(`${import.meta.env.BASE_URL}ivy/${pose}-eye-line.png`);
+    const scl2 = load(`${import.meta.env.BASE_URL}ivy/${pose}-eye2-sclera.png`);
+    const iri2 = load(`${import.meta.env.BASE_URL}ivy/${pose}-eye2-iris.png`);
+    const msk2 = load(`${import.meta.env.BASE_URL}ivy/${pose}-eye2-mask.png`);
     const eye2 = rig.eye2;
     const eye2C = document.createElement('canvas');
     eye2C.width = eye2.box[0];
@@ -172,7 +172,7 @@ export function useCharacterRig(rig: Rig, pose: string, parts: Parts, enabled: b
       const ux = (qx - px) / L, uy = (qy - py) / L;
       const rnd = () => Math.random();
       const st = {
-        cv, ctx: cv?.getContext('2d') ?? null, img: load(`/ivy/${pose}-hair-${i}.png`), w, h, px, py, L, ux, uy,
+        cv, ctx: cv?.getContext('2d') ?? null, img: load(`${import.meta.env.BASE_URL}ivy/${pose}-hair-${i}.png`), w, h, px, py, L, ux, uy,
         nx: -uy, ny: ux, cw: (w + 2 * HAIR_PAD) * K, ch: (h + 2 * HAIR_PAD) * K,
         data: null as Uint8ClampedArray | null, out: null as ImageData | null,
         dir: i % 2 ? -1 : 1,

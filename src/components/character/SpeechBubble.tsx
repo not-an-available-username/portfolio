@@ -52,7 +52,7 @@ export function useSpeech(frame: RefObject<HTMLDivElement | null>, rig: Rig, pos
       ctx.drawImage(img, 0, 0);
       alpha.current = { data: ctx.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height };
     };
-    img.src = `/ivy/${pose}.webp`;
+    img.src = `${import.meta.env.BASE_URL}ivy/${pose}.webp`;
   }, [pose]);
 
   // one shared hover state for "her + the bubble + the gap between them", with a grace delay on leaving

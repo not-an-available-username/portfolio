@@ -45,7 +45,7 @@ export function CharacterArt({ pose = 'stand', className = '', decorative }: Pro
   const [w, h] = rig.size;
   const [b0, b1] = rig.band;
   const [n0, n1] = rig.neck;
-  const src = `/ivy/${pose}-base.webp`;
+  const src = `${import.meta.env.BASE_URL}ivy/${pose}-base.webp`;
   const e = rig.eye;
   const e2 = rig.eye2;
   const inTop = (oy: number, hg: { top: number; height: number }) => hg.top + (hg.height * oy) / 100 < b0;
@@ -60,7 +60,7 @@ export function CharacterArt({ pose = 'stand', className = '', decorative }: Pro
         <img
           className="ivy__hair"
           data-hair-img={i}
-          src={`/ivy/${pose}-hair-${i}.png`}
+          src={`${import.meta.env.BASE_URL}ivy/${pose}-hair-${i}.png`}
           alt=""
           draggable={false}
           style={{ left: pct(g.left), top: pct(g.top), width: pct(g.width), height: pct(g.height) }}
@@ -112,14 +112,14 @@ export function CharacterArt({ pose = 'stand', className = '', decorative }: Pro
                   top: pct(e.top),
                   width: pct(e.width),
                   height: pct(e.height),
-                  WebkitMaskImage: `url(/ivy/${pose}-eye-mask.png)`,
-                  maskImage: `url(/ivy/${pose}-eye-mask.png)`,
+                  WebkitMaskImage: `url(${import.meta.env.BASE_URL}ivy/${pose}-eye-mask.png)`,
+                  maskImage: `url(${import.meta.env.BASE_URL}ivy/${pose}-eye-mask.png)`,
                 } as CSSProperties
               }
             >
-              <img src={`/ivy/${pose}-eye-sclera.png`} alt="" draggable={false} />
-              <img ref={iris} className="ivy__iris" src={`/ivy/${pose}-eye-iris.png`} alt="" draggable={false} />
-              <img className="ivy__line" src={`/ivy/${pose}-eye-line.png`} alt="" draggable={false} />
+              <img src={`${import.meta.env.BASE_URL}ivy/${pose}-eye-sclera.png`} alt="" draggable={false} />
+              <img ref={iris} className="ivy__iris" src={`${import.meta.env.BASE_URL}ivy/${pose}-eye-iris.png`} alt="" draggable={false} />
+              <img className="ivy__line" src={`${import.meta.env.BASE_URL}ivy/${pose}-eye-line.png`} alt="" draggable={false} />
             </div>
             {/* far eye (seen through a gap in her hair): its own mask, iris layer and tracking limits */}
             <div
@@ -131,13 +131,13 @@ export function CharacterArt({ pose = 'stand', className = '', decorative }: Pro
                   top: pct(e2.top),
                   width: pct(e2.width),
                   height: pct(e2.height),
-                  WebkitMaskImage: `url(/ivy/${pose}-eye2-mask.png)`,
-                  maskImage: `url(/ivy/${pose}-eye2-mask.png)`,
+                  WebkitMaskImage: `url(${import.meta.env.BASE_URL}ivy/${pose}-eye2-mask.png)`,
+                  maskImage: `url(${import.meta.env.BASE_URL}ivy/${pose}-eye2-mask.png)`,
                 } as CSSProperties
               }
             >
-              <img src={`/ivy/${pose}-eye2-sclera.png`} alt="" draggable={false} />
-              <img ref={iris2} className="ivy__iris" src={`/ivy/${pose}-eye2-iris.png`} alt="" draggable={false} />
+              <img src={`${import.meta.env.BASE_URL}ivy/${pose}-eye2-sclera.png`} alt="" draggable={false} />
+              <img ref={iris2} className="ivy__iris" src={`${import.meta.env.BASE_URL}ivy/${pose}-eye2-iris.png`} alt="" draggable={false} />
             </div>
             {rig.blink.map((bg, i) => (
               <canvas

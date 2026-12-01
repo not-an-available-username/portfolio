@@ -1,0 +1,484 @@
+.city {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+}
+.city__sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 92%, rgba(255, 0, 60, 0.45), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 80% 80%, rgba(255, 42, 109, 0.3), transparent 70%),
+    linear-gradient(180deg, #05050a 0%, #0d0716 38%, #2a0a26 70%, #4a0b26 100%);
+}
+.city__moon {
+  position: absolute;
+  width: min(46vw, 640px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 6%;
+  transform: translate(-50%, 0);
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 14px, rgba(8, 9, 13, 0.55) 14px 18px),
+    radial-gradient(circle at 40% 35%, #ffd7c4, #ff6b7d 45%, #a3123c 75%, #3d0620 100%);
+  box-shadow: 0 0 120px rgba(255, 42, 109, 0.5), 0 0 300px rgba(255, 0, 60, 0.25);
+  opacity: 0.55;
+  -webkit-mask: linear-gradient(180deg, #000 30%, transparent 90%);
+  mask: linear-gradient(180deg, #000 30%, transparent 90%);
+}
+.city__beam {
+  position: absolute;
+  bottom: 30%;
+  width: 6vw;
+  height: 120vh;
+  transform-origin: 50% 100%;
+  background: linear-gradient(0deg, rgba(0, 240, 255, 0.22), transparent 80%);
+  filter: blur(6px);
+  animation: beam 14s ease-in-out infinite alternate;
+}
+.city__beam--a { left: 22%; }
+.city__beam--b {
+  left: 70%;
+  background: linear-gradient(0deg, rgba(252, 238, 9, 0.16), transparent 80%);
+  animation-duration: 18s;
+  animation-direction: alternate-reverse;
+}
+@keyframes beam {
+  from { transform: rotate(-22deg); }
+  to { transform: rotate(18deg); }
+}
+
+/* 16:9 stage that always covers the viewport, anchored bottom */
+.city__stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
+  transform: translateX(-50%);
+}
+.city__layer {
+  position: absolute;
+  inset: -4% -4% -6% -4%;
+  will-change: transform;
+}
+.city__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.city__layer--far {
+  transform: translate3d(calc(var(--mx) * -8px), calc(var(--my) * -4px + min(var(--sy), 2000) * -0.015px), 0);
+  opacity: 0.85;
+}
+.city__layer--mid {
+  transform: translate3d(calc(var(--mx) * -20px), calc(var(--my) * -8px + min(var(--sy), 2000) * -0.04px), 0);
+}
+.city__layer--near {
+  transform: translate3d(calc(var(--mx) * -42px), calc(var(--my) * -14px + min(var(--sy), 2000) * -0.08px), 0) scale(1.04);
+}
+@media (max-width: 900px) {
+  .city__layer--near { opacity: 0.6; }
+}
+
+.city__beacon {
+  animation: beacon 2.2s steps(1) infinite;
+}
+@keyframes beacon {
+  50% { opacity: 0.1; }
+}
+.city__sign {
+  filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 16px currentColor);
+  animation: flicker 7s linear infinite;
+}
+@keyframes flicker {
+  0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; }
+  20%, 63% { opacity: 0.25; }
+  21% { opacity: 0.8; }
+}
+.city__train {
+  animation: train 22s linear infinite;
+}
+@keyframes train {
+  from { transform: translateX(-560px); }
+  to { transform: translateX(2000px); }
+}
+
+/* holographic billboards */
+.city__ad {
+  position: absolute;
+  perspective: 600px;
+}
+.city__ad--0 { left: 34%; top: 38%; width: 13%; }
+.city__ad--1 { left: 60%; top: 30%; width: 12%; }
+.city__ad--2 { left: 78%; top: 46%; width: 11%; }
+.city__ad-inner {
+  display: grid;
+  gap: 2px;
+  padding: 0.7vw 0.9vw;
+  border: 1px solid rgba(var(--acc-rgb), 0.7);
+  background:
+    repeating-linear-gradient(0deg, rgba(var(--acc-rgb), 0.12) 0 2px, transparent 2px 4px),
+    rgba(var(--acc-rgb), 0.08);
+  color: var(--acc);
+  text-shadow: 0 0 10px var(--acc);
+  box-shadow: 0 0 30px rgba(var(--acc-rgb), 0.35), inset 0 0 20px rgba(var(--acc-rgb), 0.2);
+  transform: rotateY(-14deg);
+  animation: holo 5s steps(1) infinite;
+  opacity: 0.8;
+}
+.city__ad--1 .city__ad-inner { transform: rotateY(12deg); animation-delay: 1.7s; }
+.city__ad--2 .city__ad-inner { animation-delay: 3.1s; }
+.city__ad-inner strong {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 1.5vw;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+.city__ad-inner span {
+  font-family: var(--f-mono);
+  font-size: 0.5vw;
+  letter-spacing: 0.1em;
+}
+@keyframes holo {
+  0%, 100% { opacity: 0.8; transform: rotateY(-14deg) translateX(0); }
+  47% { opacity: 0.8; }
+  48% { opacity: 0.2; transform: rotateY(-14deg) translateX(6px) skewX(-8deg); }
+  49% { opacity: 0.9; transform: rotateY(-14deg) translateX(-3px); }
+  50% { transform: rotateY(-14deg); }
+}
+
+.city__fog {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(0deg, rgba(8, 9, 13, 0.95), rgba(255, 0, 60, 0.08) 60%, transparent);
+}
+/* each screen gets its own tint and depth of shadow */
+.city__shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 7, 11, 1);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+:root:not([data-screen='home']) .city__shade {
+  opacity: 0.25;
+}
+.city::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: color;
+  opacity: 0;
+  transition: opacity 0.6s, background 0.6s;
+}
+[data-screen='profile'] .city::after { background: #ff2a6d; opacity: 0.35; }
+[data-screen='skills'] .city::after { background: #00b7ff; opacity: 0.45; }
+[data-screen='projects'] .city::after { background: #ff003c; opacity: 0.4; }
+[data-screen='experience'] .city::after { background: #ffb800; opacity: 0.35; }
+[data-screen='contact'] .city::after { background: #00f0ff; opacity: 0.4; }
+
+/* ---------- added detail ---------- */
+.city__layer--mega {
+  transform: translate3d(calc(var(--mx) * -4px), calc(var(--my) * -2px), 0);
+  opacity: 0.9;
+}
+.city__orbit {
+  animation: orbit 8s linear infinite;
+}
+@keyframes orbit {
+  to { stroke-dashoffset: -1180; }
+}
+.city__strip {
+  animation: strip 4s ease-in-out infinite;
+}
+@keyframes strip {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.9; }
+}
+.city__band {
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: flicker 9s linear infinite;
+}
+.city__screen-art {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: screen-art 6s ease-in-out infinite;
+}
+@keyframes screen-art {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  48% { transform: scale(1.08); opacity: 1; }
+  50% { transform: scale(1.08) translateX(6px); opacity: 0.3; }
+  52% { transform: scale(1); opacity: 1; }
+}
+
+/* flying vehicles */
+.city__traffic {
+  position: absolute;
+  inset: 0 0 35% 0;
+  pointer-events: none;
+}
+.city__car {
+  position: absolute;
+  left: 0;
+  width: calc(22px * var(--s));
+  height: calc(5px * var(--s));
+  background: #0c0d16;
+  border-radius: 3px;
+  opacity: calc(0.35 + var(--s) * 0.4);
+  animation: car 14s linear infinite;
+}
+.city__car::before,
+.city__car::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+.city__car::before {
+  /* headlight beam */
+  right: calc(-60px * var(--s));
+  width: calc(60px * var(--s));
+  background: linear-gradient(90deg, rgba(255, 255, 230, 0.7), transparent);
+}
+.city__car::after {
+  /* tail light trail */
+  left: calc(-40px * var(--s));
+  width: calc(40px * var(--s));
+  background: linear-gradient(90deg, transparent, rgba(255, 0, 60, 0.85));
+}
+.city__car.is-rev {
+  animation-name: car-rev;
+  transform: scaleX(-1);
+}
+@keyframes car {
+  from { transform: translateX(-120px); }
+  to { transform: translateX(calc(100vw + 120px)); }
+}
+@keyframes car-rev {
+  from { transform: translateX(calc(100vw + 120px)) scaleX(-1); }
+  to { transform: translateX(-120px) scaleX(-1); }
+}
+
+/* wet street with neon reflections */
+.city__street {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0a0710, #050508);
+  border-top: 1px solid rgba(255, 42, 109, 0.35);
+}
+.city__reflect {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 12%, rgba(255, 42, 109, 0.35) 13%, transparent 15%, transparent 30%, rgba(0, 240, 255, 0.3) 31%, transparent 33%, transparent 55%, rgba(252, 238, 9, 0.3) 56%, transparent 58%, transparent 78%, rgba(255, 0, 60, 0.35) 79%, transparent 81%);
+  filter: blur(6px);
+  -webkit-mask: linear-gradient(180deg, #000, transparent);
+  mask: linear-gradient(180deg, #000, transparent);
+  animation: ripple 3s ease-in-out infinite alternate;
+}
+@keyframes ripple {
+  to { transform: scaleY(1.15) skewX(4deg); opacity: 0.7; }
+}
+.city__streak {
+  position: absolute;
+  bottom: 30%;
+  left: 0;
+  width: 160px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff8d0);
+  animation: streak 3.5s linear infinite;
+}
+.city__streak--b {
+  bottom: 50%;
+  background: linear-gradient(90deg, #ff003c, transparent);
+  animation-duration: 4.6s;
+  animation-direction: reverse;
+  animation-delay: -1.5s;
+}
+.city__streak--c {
+  bottom: 18%;
+  animation-duration: 2.8s;
+  animation-delay: -2s;
+}
+@keyframes streak {
+  from { transform: translateX(-200px); }
+  to { transform: translateX(110vw); }
+}
+
+/* steam vents */
+.city__steam {
+  position: absolute;
+  inset: auto 0 10% 0;
+  height: 30%;
+  pointer-events: none;
+}
+.city__steam i {
+  position: absolute;
+  bottom: 0;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 190, 230, 0.12), transparent 70%);
+  filter: blur(10px);
+  animation: steam 9s ease-out infinite;
+}
+.city__steam i:nth-child(1) { left: 8%; }
+.city__steam i:nth-child(2) { left: 31%; animation-delay: -3s; }
+.city__steam i:nth-child(3) { left: 63%; animation-delay: -6s; }
+.city__steam i:nth-child(4) { left: 86%; animation-delay: -1.5s; }
+@keyframes steam {
+  from { transform: translateY(0) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translateY(-220px) scale(2); opacity: 0; }
+}
+
+/* ---------- irregular neon trouble (classes toggled from NightCity at random times) ---------- */
+.city__sign,
+.city__band {
+  animation: none;
+}
+.city__ad-inner {
+  animation: none;
+}
+.city__ad--1 .city__ad-inner,
+.city__ad--2 .city__ad-inner {
+  animation: none;
+}
+.city__sign.is-flicker,
+.city__band.is-flicker,
+.city__ad-inner.is-flicker {
+  animation: neon-stutter 0.7s steps(1) 1;
+}
+.city__sign.is-outage,
+.city__band.is-outage,
+.city__ad-inner.is-outage {
+  animation: neon-outage 1.6s steps(1) 1;
+}
+@keyframes neon-stutter {
+  0% { opacity: 1; }
+  12% { opacity: 0.25; }
+  20% { opacity: 0.9; }
+  34% { opacity: 0.35; }
+  44%, 100% { opacity: 1; }
+}
+@keyframes neon-outage {
+  0% { opacity: 1; }
+  8% { opacity: 0.15; }
+  14% { opacity: 0.7; }
+  20%, 78% { opacity: 0.12; }
+  84% { opacity: 0.8; }
+  88% { opacity: 0.3; }
+  94%, 100% { opacity: 1; }
+}
+
+/* ---------- distant road traffic ---------- */
+.city__tl {
+  animation: tl 40s linear infinite;
+  filter: drop-shadow(0 0 3px currentColor);
+  opacity: 0.85;
+}
+.city__tl.is-rev {
+  animation-name: tl-rev;
+}
+@keyframes tl {
+  from { transform: translateX(-40px); }
+  to { transform: translateX(1960px); }
+}
+@keyframes tl-rev {
+  from { transform: translateX(1960px); }
+  to { transform: translateX(-40px); }
+}
+
+/* ---------- glass between viewer and city ---------- */
+.window-drops {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 85; /* above the page backplates, below the screen texture; drops fade out over content */
+  pointer-events: none;
+}
+
+/* ---------- time of day (weights from useAtmosphere: --day, --dusk, --night) ---------- */
+:root {
+  --day: 0;
+  --dusk: 0;
+  --night: 1;
+}
+.city__sky-day,
+.city__sky-dusk,
+.city__light-day,
+.city__light-dusk {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 2s linear;
+}
+/* daytime: overcast cyberpunk blue sky, softer neon, buildings read more clearly */
+.city__sky-day {
+  background: linear-gradient(180deg, #5f7f9f 0%, #8aa3b8 45%, #b9a99f 85%, #c49a8c 100%);
+  opacity: calc(var(--day) * 0.85);
+}
+.city__light-day {
+  background: linear-gradient(180deg, rgba(150, 185, 215, 0.35), rgba(120, 150, 180, 0.18) 60%, rgba(60, 70, 90, 0.1));
+  mix-blend-mode: screen;
+  opacity: var(--day);
+}
+/* sunset: amber → orange → crimson horizon with warm light on the facades */
+.city__sky-dusk {
+  background:
+    radial-gradient(ellipse 80% 45% at 55% 88%, rgba(255, 150, 60, 0.85), transparent 70%),
+    linear-gradient(180deg, #2a1440 0%, #7a2a4a 40%, #d2553a 72%, #f0a04a 100%);
+  opacity: calc(var(--dusk) * 0.9);
+}
+.city__light-dusk {
+  background: linear-gradient(200deg, rgba(255, 140, 60, 0.28), rgba(255, 60, 60, 0.12) 50%, transparent 85%);
+  mix-blend-mode: soft-light;
+  opacity: var(--dusk);
+}
+/* neon: softer by day, strongest at night */
+.city__sign,
+.city__band,
+.city__ad-inner {
+  opacity: calc(0.55 + var(--night) * 0.45 + var(--dusk) * 0.35);
+}
+.city__sign {
+  filter: drop-shadow(0 0 calc(3px + var(--night) * 5px) currentColor) drop-shadow(0 0 calc(6px + var(--night) * 12px) currentColor);
+}
+.city__moon {
+  opacity: calc(0.15 + var(--night) * 0.4 + var(--dusk) * 0.25);
+}
+.city__beam {
+  opacity: calc(0.15 + var(--night) * 0.85);
+}
+/* wet street reflections: brightest at night, warm at sunset */
+.city__reflect {
+  opacity: calc(0.35 + var(--night) * 0.65 + var(--dusk) * 0.4);
+}
+.city__fog {
+  opacity: calc(1 - var(--day) * 0.45);
+}
+
+/* chosen neon signs: hum / dim / stutter / surge driven per sign from NightCity (multiplies the time-of-day level) */
+.city__sign[data-neon],
+.city__band[data-neon] {
+  opacity: calc((0.55 + var(--night) * 0.45 + var(--dusk) * 0.35) * var(--neon-o, 1));
+  filter: brightness(var(--neon-b, 1)) drop-shadow(0 0 calc((3px + var(--night) * 5px) * var(--neon-o, 1)) currentColor)
+    drop-shadow(0 0 calc((6px + var(--night) * 12px) * var(--neon-o, 1)) currentColor);
+}
+.city__ad-inner[data-neon] {
+  opacity: calc((0.55 + var(--night) * 0.45 + var(--dusk) * 0.35) * var(--neon-o, 1));
+  filter: brightness(var(--neon-b, 1));
+}

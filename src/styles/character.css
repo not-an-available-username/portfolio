@@ -1,0 +1,172 @@
+.ivy {
+  --lx: 50%;
+  --ly: 35%;
+  container-type: size;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+/* frame has the art's exact aspect ratio so every layer lines up with the pixels */
+.ivy__frame {
+  position: relative;
+  /* largest size that fits the box at the art's aspect ratio (set inline) */
+  width: min(100cqw, 100cqh * var(--ar));
+  height: auto;
+  /* neon rim light that follows the pointer + soft shadow onto the scene */
+  filter:
+    drop-shadow(calc(-2px - var(--mx) * 2px) 0 0 rgba(0, 240, 255, calc(0.5 - var(--mx) * 0.3 + var(--react, 0) * 0.4)))
+    drop-shadow(calc(2px - var(--mx) * 2px) 0 0 rgba(255, 42, 109, calc(0.5 + var(--mx) * 0.3 + var(--react, 0) * 0.4)))
+    drop-shadow(18px 12px 0 rgba(8, 9, 13, 0.45));
+  transition: filter 0.3s;
+}
+.ivy__slice {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.ivy__art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+/* free-hanging strand tips: a light breeze, each strand on its own timing */
+.ivy__hair {
+  position: absolute;
+  pointer-events: none;
+}
+/* the rig bends strands in these canvases; until it runs (or under reduced motion) the static strand shows */
+.ivy__hair--bend {
+  visibility: hidden;
+}
+.ivy__frame[data-hair-live] .ivy__hair--bend {
+  visibility: visible;
+}
+.ivy__frame[data-hair-live] img.ivy__hair {
+  visibility: hidden;
+}
+
+/* eye layers, clipped to the original eye opening */
+.ivy__eye {
+  position: absolute;
+  overflow: hidden;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+.ivy__eye img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ivy__iris {
+  will-change: transform;
+}
+/* blink: her own eye region, warped, drawn only while blinking */
+.ivy__blink {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* cursor light: soft warm light on the side of her facing the cursor (masked to her pixels) */
+.ivy__light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  background: radial-gradient(circle at var(--lx) var(--ly), rgba(252, 238, 9, 0.22), rgba(255, 42, 109, 0.06) 38%, transparent 62%);
+  mix-blend-mode: screen;
+}
+/* environmental spill on the scene right behind her */
+.ivy__glow {
+  position: absolute;
+  inset: -12% -30%;
+  pointer-events: none;
+  /* ambient spill follows the cursor; a bit stronger at night, warm amber at sunset (scene only, not her pixels) */
+  background:
+    radial-gradient(ellipse 34% 30% at var(--lx) var(--ly), rgba(252, 238, 9, calc(0.08 + var(--night, 1) * 0.07 + var(--dusk, 0) * 0.04)), rgba(255, 0, 60, calc(0.03 + var(--night, 1) * 0.03)) 50%, transparent 72%),
+    radial-gradient(ellipse 45% 40% at 50% 35%, rgba(255, 140, 60, calc(var(--dusk, 0) * 0.14)), transparent 70%);
+}
+@media (pointer: coarse) {
+  .ivy__light,
+  .ivy__glow {
+    --lx: 55%;
+    --ly: 30%;
+  }
+}
+
+/* bust filling a cropped portrait frame (contact) */
+.ivy--crop {
+  align-items: flex-start;
+  overflow: hidden;
+  container-type: normal;
+}
+.ivy--crop .ivy__frame {
+  height: auto;
+  width: 150%;
+  max-width: none;
+  flex: 0 0 auto;
+  margin-top: -4%;
+  margin-left: -6%;
+  filter: none;
+}
+.ivy--crop .ivy__glow {
+  display: none;
+}
+
+/* ---------- speech bubble (portal, above rain and scanlines; never takes the pointer) ---------- */
+.speech {
+  position: fixed;
+  z-index: 95;
+  max-width: min(300px, calc(100vw - 32px));
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+  transform-origin: left center;
+}
+.speech--left {
+  transform-origin: right center;
+}
+.speech__body {
+  display: block;
+  padding: 12px 18px 12px 16px;
+  background: #f1ede0;
+  color: #121218;
+  font-family: var(--f-body);
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  border-left: 4px solid var(--yellow);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+.speech--left .speech__body {
+  border-left: 0;
+  border-right: 4px solid var(--yellow);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 14px);
+}
+/* angular pointer toward her head */
+.speech__tail {
+  position: absolute;
+  top: calc(var(--tail-y) - 8px);
+  width: 12px;
+  height: 16px;
+  background: var(--yellow);
+}
+.speech--right .speech__tail {
+  left: -11px;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+.speech--left .speech__tail {
+  right: -11px;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}

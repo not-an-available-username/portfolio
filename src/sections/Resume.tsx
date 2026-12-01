@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { CyberButton } from '../components/ui/CyberButton';
 import { NextScreen } from '../components/ui/NextScreen';
-import { useSystem } from '../lib/system';
 import { CharacterArt } from '../components/character/CharacterArt';
 
 /**
@@ -22,7 +21,6 @@ const DownloadIcon = () => (
 );
 
 export function Resume() {
-  const { go } = useSystem();
   // inline PDF on wide screens with a built-in PDF viewer; page images everywhere else (phones)
   const canInline = () => window.innerWidth >= 900 && (navigator as Navigator & { pdfViewerEnabled?: boolean }).pdfViewerEnabled !== false;
   const [inline, setInline] = useState(canInline);
@@ -40,9 +38,6 @@ export function Resume() {
           <div className="resume__actions">
             <CyberButton size="lg" href={PDF} download="Nguyen-Xuan-Phuong-Resume.pdf" icon={<DownloadIcon />}>
               Download PDF
-            </CyberButton>
-            <CyberButton size="lg" variant="red" onClick={() => go('home')}>
-              Back
             </CyberButton>
           </div>
         </div>
